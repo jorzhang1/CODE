@@ -1,6 +1,6 @@
 class Crate extends GameObject {
     constructor() {
-        super("Crate", ["Crate"], "fish")        
+        super("Crate", ["Crate"], "fish")
         this.addComponent(new Polygon(), {
             fillStyle: "rgb(139, 89, 51)",
             points: [
@@ -11,5 +11,6 @@ class Crate extends GameObject {
             ]
         })
         this.addComponent(new CrateController())
+        this.addComponent(new Collider())
     }
 }

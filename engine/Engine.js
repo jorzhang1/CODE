@@ -2,6 +2,10 @@ class Engine {
     static canvas
     static ctx
     static layers = ["default", "UI"]
+    static aspectRatio
+    static cameraWidthInWorldSpace
+    static letterBoxingWidth = 0
+    static letterBoxingHeight = 0
 
     static start(nextScene, settings) {
         Engine.canvas = document.querySelector("#canv")
@@ -11,9 +15,13 @@ class Engine {
         addEventListener("mousedown", Input.mousedown)
         addEventListener("mouseup", Input.mouseup)
         addEventListener("mousemove", Input.mousemove)
+        addEventListener("contextmenu", e => e.preventDefault())
+        
         SceneManager.nextScene = nextScene
         if (settings) {
             Engine.layers = settings.layers
+            Engine.aspectRatio = settings.aspectRatio
+            Engine.cameraWidthInWorldSpace = settings.cameraWidthInWorldSpace
         }
         requestAnimationFrame(Engine.gameLoop)
     }
@@ -36,8 +44,6 @@ class Engine {
     static draw() {
         Engine.canvas.width = window.innerWidth
         Engine.canvas.height = window.innerHeight
-        Engine.ctx.fillStyle = "white"
-        Engine.ctx.fillRect(0, 250, Engine.canvas.width, Engine.canvas.height)
         SceneManager.currentScene.draw(Engine.ctx)
     }
 }

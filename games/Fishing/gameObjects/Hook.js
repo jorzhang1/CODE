@@ -31,5 +31,7 @@ class Hook extends GameObject {
                 new Vector2(12, 47),
             ]
         })
+        this.addComponent(new Collider(), {isTrigger: true})
+        this.addComponent(new RigidBody())
     }
 }

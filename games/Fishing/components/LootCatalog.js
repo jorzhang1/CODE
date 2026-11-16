@@ -5,7 +5,7 @@ class LootCatalog {
             name: "Blue Boat",
             type: "boatSkin",
             rarity: "common",
-            color: "rgb(117, 170, 235))",
+            color: "rgb(180, 218, 26)",
             weight: 80
         },
         {
