@@ -4,10 +4,10 @@ class MouseFish extends GameObject {
         this.addComponent(new Polygon(), {
             fillStyle: "orange",
             points: [
-                new Vector2(-30, 0),
-                new Vector2(0, -20),
-                new Vector2(30, 0),
-                new Vector2(0, 20)
+                new Vector2(-20, 0),
+                new Vector2(0, -15),
+                new Vector2(20, 0),
+                new Vector2(0, 15)
             ]
         })
         this.addComponent(new Collider())

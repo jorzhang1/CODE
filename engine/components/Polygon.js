@@ -2,6 +2,7 @@ class Polygon extends Component {
 
     fillStyle = "magenta"
     points = []
+    alpha
 
     draw(ctx) {
         let position = this.gameObject.transform.position
@@ -12,6 +13,8 @@ class Polygon extends Component {
         ctx.rotate(this.transform.rotation)
         ctx.scale(this.transform.scale.x, this.transform.scale.y)
  */
+        ctx.globalAlpha = this.alpha
+
         ctx.beginPath()
         for (const point of this.points) {
             ctx.lineTo(point.x, point.y)

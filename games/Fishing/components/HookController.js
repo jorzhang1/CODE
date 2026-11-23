@@ -24,7 +24,7 @@ class HookController extends Component {
 
             if (Input.keysDown.includes("KeyT") && this.fishingState == true) {
                 this.fishingState = false
-                let minigames = [Timing, Spam, ClickFish]
+                let minigames = [QuickTime]
 
                 let randomIndex = Math.floor(Math.random() * minigames.length)
                 let MinigameType = minigames[randomIndex]
