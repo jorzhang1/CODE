@@ -14,6 +14,6 @@ class PlayerGameObject extends GameObject {
                 new Vector2(-50, -40)
             ]
         })
-        this.addComponent(new Collider(), { points: Assets.triangle })
+        this.addComponent(new Collider())
     }
 }

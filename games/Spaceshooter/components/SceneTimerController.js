@@ -12,6 +12,6 @@ class SceneTimerController extends Component {
         sceneTimeMinutes = Math.floor(sceneTime / 2)
         sceneTimeSeconds = sceneTime % 2
 
-        this.gameObject.getComponent(Textlabel).text = sceneTimeMinutes + ":" + sceneTimeSeconds.toFixed(2)
+        this.gameObject.getComponent(TextLabel).text = sceneTimeMinutes + ":" + sceneTimeSeconds.toFixed(2)
     }
 }

@@ -18,7 +18,7 @@ class TimingController extends Component {
         this.timeRemaining -= Time.deltaTime
 
         let secondsRemaining = Math.ceil(this.timeRemaining)
-        this.countdown.getComponent(Textlabel).text = secondsRemaining + " seconds"
+        this.countdown.getComponent(TextLabel).text = secondsRemaining + " seconds"
 
         if (Input.keysDown.includes("Space") && this.spacePressed == false) {
             this.spacePressed = true
@@ -32,7 +32,7 @@ class TimingController extends Component {
             } else if (distance < 100) {
                 this.target.transform.position = new Vector2(Math.random() * 500 + -200, -100)
                 this.roundsLeft--
-                this.timingText.getComponent(Textlabel).text = this.roundsLeft + " rounds left"
+                this.timingText.getComponent(TextLabel).text = this.roundsLeft + " rounds left"
             }
         }
         if (!Input.keysDown.includes("Space")) {
@@ -51,7 +51,7 @@ class TimingController extends Component {
             this.gameObject.fishObject.destroy()
             this.gameObject.hookController.fishingState = true
             let success = instantiate(new WinText(), new Vector2(Math.random() * 400 + -200, Math.random() * 200 + -100))
-            success.getComponent(Textlabel).text = success.phrase + " +$" + this.gameObject.fishObject.value
+            success.getComponent(TextLabel).text = success.phrase + " +$" + this.gameObject.fishObject.value
         } else if (this.timeRemaining <= 0) {
             console.log("lost")
             this.gameObject.destroy()

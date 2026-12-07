@@ -7,7 +7,7 @@ class HookController extends Component {
         if (other.name == "Crate") {
             if (this.fishingState == true) {
                 let text = instantiate(new HookText(), this.transform.position)
-                text.getComponent(Textlabel).text = "Press T to catch crate!"
+                text.getComponent(TextLabel).text = "Press T to catch crate!"
             }
 
             if (Input.keysDownThisFrame.includes("KeyT") && this.fishingState == true) {

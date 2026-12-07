@@ -3,7 +3,7 @@ class ResultTextController extends Component {
         this.timeSinceInstantiation = 0
         this.duration = 3
         this.transform.scale = new Vector2(0.5, 0.5)
-        this.text = this.gameObject.getComponent(Textlabel)
+        this.text = this.gameObject.getComponent(TextLabel)
         this.opacity = 1
     }
 

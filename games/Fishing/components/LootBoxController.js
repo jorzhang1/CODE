@@ -58,7 +58,7 @@ class LootBoxController extends Component {
                 this.reel.transform.position.x = this.winPosition
                 this.isSpinning = false
                 console.log("Press esc to exit")
-                this.text.getComponent(Textlabel).text = "Press esc to exit"
+                this.text.getComponent(TextLabel).text = "Press esc to exit"
 
                 if (!Globals.lootObtained.includes(this.winningItem.id)) {
                     Globals.lootObtained.push(this.winningItem.id)

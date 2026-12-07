@@ -40,7 +40,7 @@ class ShopController extends Component {
                 instantiate(new LootBoxGameObject())
                 Globals.crateCount -= 1
                 let crateCountText = GameObject.find("crateCount")
-                crateCountText.getComponent(Textlabel).text = Globals.crateCount + " crates"
+                crateCountText.getComponent(TextLabel).text = Globals.crateCount + " crates"
             }
         }
 
@@ -49,7 +49,7 @@ class ShopController extends Component {
                 Globals.money -= Globals.cratePrice
                 Globals.crateCount += 1
                 let crateCountText = GameObject.find("crateCount")
-                crateCountText.getComponent(Textlabel).text = Globals.crateCount + " crates"
+                crateCountText.getComponent(TextLabel).text = Globals.crateCount + " crates"
             } else {
 
             }

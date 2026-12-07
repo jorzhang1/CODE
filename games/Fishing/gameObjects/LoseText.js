@@ -17,7 +17,7 @@ class LoseText extends GameObject {
         this.phrase = lostPhrases[index]
 
         this.textColor = "177, 70, 70"
-        this.addComponent(new Textlabel(), { text: this.phrase, font: "60px Fredoka", fillStyle: "rgba(177, 70, 70, 1)" })
+        this.addComponent(new TextLabel(), { text: this.phrase, font: "60px Fredoka", fillStyle: "rgba(177, 70, 70, 1)" })
         this.addComponent(new ResultTextController())
     }
 }

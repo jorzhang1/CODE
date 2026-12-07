@@ -5,8 +5,8 @@ class LootCatalog {
             name: "Blue Boat",
             type: "boatSkin",
             rarity: "common",
-            color: "rgb(180, 218, 26)",
-            weight: 80
+            color: "rgb(26, 218, 215)",
+            weight: 60
         },
         {
             id: "coral_boat",
@@ -21,9 +21,33 @@ class LootCatalog {
             name: "Golden Rod",
             type: "rodSkin",
             rarity: "rare",
-            color: "rgba(102, 88, 255, 1)",
+            color: "rgb(224, 222, 122)",
             weight: 3
-        }
+        },
+        {
+            id: "red_rod",
+            name: "Red Rod",
+            type: "rodSkin",
+            rarity: "common",
+            color: "rgb(215, 46, 46)",
+            weight:5
+        },
+        /* {
+            id: "hook",
+            name:,
+            type:,
+            rarity:,
+            color:,
+            weight:5
+        },
+        {
+            id:,
+            name:,
+            type:,
+            rarity:,
+            color:,
+            weight:10
+        } */
     ]
 
     static getRandomItem() {

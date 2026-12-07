@@ -5,7 +5,7 @@ class FishingRodController extends Component {
     }
 
     update() {
-        if (SceneManager.currentScene instanceof ShopScene) {
+        if (SceneManager.currentScene instanceof ShopScene || SceneManager.currentScene instanceof OpeningScene) {
             return
         }
 

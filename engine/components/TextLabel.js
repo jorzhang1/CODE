@@ -1,4 +1,4 @@
-class Textlabel extends Component {
+class TextLabel extends Component {
     fillStyle = "black"
     text = "[BLANK]"
     font = "10px Fredoka"

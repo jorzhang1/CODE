@@ -11,7 +11,7 @@ class LootBoxCard extends GameObject {
                 new Vector2(0, 250)
             ]
         })
-        this.addComponent(new Textlabel(), {
+        this.addComponent(new TextLabel(), {
             text: lootItem.name,
             fillStyle: "black",
             font: "20px Fredoka",

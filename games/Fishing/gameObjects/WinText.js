@@ -22,7 +22,7 @@ class WinText extends GameObject {
         this.phrase = catchPhrases[index]
 
         this.textColor = "143, 255, 163"
-        this.addComponent(new Textlabel(), { text: "", font: "60px Fredoka", fillStyle: "rgba(143, 255, 163, 1)" })
+        this.addComponent(new TextLabel(), { text: "", font: "60px Fredoka", fillStyle: "rgba(143, 255, 163, 1)" })
         this.addComponent(new ResultTextController())
     }
 }

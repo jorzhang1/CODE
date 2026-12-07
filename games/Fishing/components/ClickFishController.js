@@ -7,7 +7,7 @@ class ClickFishController extends Component {
         this.countdown = instantiate(new Countdown(), new Vector2(0, -150))
 
         this.text = new GameObject("ClickFishText", [], "minigame")
-        this.text.addComponent(new Textlabel(), {
+        this.text.addComponent(new TextLabel(), {
             text: "Click the fish!",
             font: "28px Fredoka"
         })
@@ -20,7 +20,7 @@ class ClickFishController extends Component {
         }
 
         this.timeRemaining -= Time.deltaTime
-        this.countdown.getComponent(Textlabel).text = Math.ceil(this.timeRemaining) + " seconds"
+        this.countdown.getComponent(TextLabel).text = Math.ceil(this.timeRemaining) + " seconds"
 
         if (this.mouseFish.getComponent(MouseFishController).clicked) {
             this.finish(true)
@@ -42,7 +42,7 @@ class ClickFishController extends Component {
             this.gameObject.hookController.fishingState = true
 
             let winText = instantiate(new WinText(), new Vector2(0, 0))
-            winText.getComponent(Textlabel).text = winText.phrase + " +$" + this.gameObject.fishObject.value
+            winText.getComponent(TextLabel).text = winText.phrase + " +$" + this.gameObject.fishObject.value
         } else {
             this.gameObject.fishObject.getComponent(FishController).caught = false
             this.gameObject.hookController.fishingState = true

@@ -16,7 +16,7 @@ class ShopScene extends Scene {
         character.transform.setParent(box1.transform)
         box1.transform.setParent(characterGroup.transform)
         let text1 = new GameObject("text1", [], "background")
-        text1.addComponent(new Textlabel(), { text: "Character", font: "20px Fredoka" })
+        text1.addComponent(new TextLabel(), { text: "Character", font: "20px Fredoka" })
         this.instantiate(text1, new Vector2(12, 25))
         text1.transform.setParent(box1.transform)
 
@@ -28,7 +28,7 @@ class ShopScene extends Scene {
         box2.transform.setParent(boatGroup.transform)
         boat.transform.setParent(box2.transform)
         let text2 = new GameObject("text2", [], "background")
-        text2.addComponent(new Textlabel(), { text: "Boat", font: "20px Fredoka" })
+        text2.addComponent(new TextLabel(), { text: "Boat", font: "20px Fredoka" })
         this.instantiate(text2, new Vector2(12, 25))
         text2.transform.setParent(box2.transform)
 
@@ -41,7 +41,7 @@ class ShopScene extends Scene {
         box3.transform.setParent(rodGroup.transform)
         rod.transform.setParent(box3.transform)
         let text3 = new GameObject("text3", [], "background")
-        text3.addComponent(new Textlabel(), { text: "Fishing Rod", font: "20px Fredoka" })
+        text3.addComponent(new TextLabel(), { text: "Fishing Rod", font: "20px Fredoka" })
         this.instantiate(text3, new Vector2(12, 25))
         text3.transform.setParent(box3.transform)
 
@@ -53,18 +53,18 @@ class ShopScene extends Scene {
         box4.transform.setParent(hookGroup.transform)
         hook.transform.setParent(box4.transform)
         let text4 = new GameObject("text4", [], "background")
-        text4.addComponent(new Textlabel(), { text: "Hook", font: "20px Fredoka" })
+        text4.addComponent(new TextLabel(), { text: "Hook", font: "20px Fredoka" })
         this.instantiate(text4, new Vector2(12, 25))
         text4.transform.setParent(box4.transform)
 
 
         let crateCount = new GameObject("crateCount", [], "background")
-        crateCount.addComponent(new Textlabel(), { text: Globals.crateCount + " crates" })
+        crateCount.addComponent(new TextLabel(), { text: Globals.crateCount + " crates" })
         this.instantiate(crateCount, new Vector2(100, 20))
         crateCount.transform.setParent(leftSide.transform)
 
         let crateTitle = new GameObject("crateTitle", [], "background")
-        crateTitle.addComponent(new Textlabel(), { text: "Crates", font: "28px Fredoka" })
+        crateTitle.addComponent(new TextLabel(), { text: "Crates", font: "28px Fredoka" })
         this.instantiate(crateTitle, new Vector2(100, 60))
         crateTitle.transform.setParent(leftSide.transform)
 
@@ -82,7 +82,7 @@ class ShopScene extends Scene {
         crateDisplay.transform.setParent(leftSide.transform)
 
         let cratePrice = new GameObject("cratePrice", [], "background")
-        cratePrice.addComponent(new Textlabel(), {
+        cratePrice.addComponent(new TextLabel(), {
             text: "Buy crate: $" + Globals.cratePrice,
             font: "20px Fredoka"
         })
@@ -90,23 +90,23 @@ class ShopScene extends Scene {
         cratePrice.transform.setParent(leftSide.transform)
 
         let shopTitle = new GameObject("shopTitle", [], "UI")
-        shopTitle.addComponent(new Textlabel(), { text: "Upgrade Shop", font: "36px Fredoka" })
+        shopTitle.addComponent(new TextLabel(), { text: "Upgrade Shop", font: "36px Fredoka" })
         this.instantiate(shopTitle, new Vector2(350, 25))
 
         let shopInstructions = new GameObject("ShopInstructions", [], "UI")
 
-        shopInstructions.addComponent(new Textlabel(), {
+        shopInstructions.addComponent(new TextLabel(), {
             text: "Press B - buy crate ($" + Globals.cratePrice + ")",
             font: "28px Fredoka"
         })
 
-        shopInstructions.addComponent(new Textlabel(), {
+        shopInstructions.addComponent(new TextLabel(), {
             text: "Press O - open crate",
             font: "28px Fredoka",
             offset: new Vector2(0, 40)
         })
 
-        shopInstructions.addComponent(new Textlabel(), {
+        shopInstructions.addComponent(new TextLabel(), {
             text: "Press U - return to ocean",
             font: "28px Fredoka",
             offset: new Vector2(0, 80)

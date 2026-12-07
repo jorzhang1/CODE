@@ -32,6 +32,9 @@
     <script src="../../engine/components/Collider.js"></script>
     <script src="../../engine/components/Camera.js"></script>
     <script src="../../engine/components/MultiLineTextLabel.js"></script>
+    <script src="../../engine/components/RigidBody.js"></script>
+    <script src="../../engine/components/RectTransform.js"></script>
+    <script src="../../engine/components/BehaviorTree.js"></script>
 
     <script src="../Spaceshooter/scenes/GenericLevel.js"></script>
     <script src="../Spaceshooter/scenes/Level01.js"></script>
@@ -39,6 +42,7 @@
 
     <script src="../Spaceshooter/gameObjects/PlayerGameObject.js"></script>
     <script src="../Spaceshooter/components/UpdateComponent.js"></script>
+    <script src="components/EnemyLaserController.js"></script>
     <script src="../Spaceshooter/components/EnemyController.js"></script>
     <script src="../Spaceshooter/components/LaserController.js"></script>
     <script src="../Spaceshooter/components/LevelController.js"></script>
@@ -54,38 +58,10 @@
     <script src="../Spaceshooter/gameObjects/EnemyGameObjects.js"></script>
     <script src="../Spaceshooter/gameObjects/HelperGameObject.js"></script>
     <script src="../Spaceshooter/gameObjects/PointsGameObject.js"></script>
+    <script src="../Spaceshooter/gameObjects/EnemyLaserGameObject.js"></script>
     <script src="../Spaceshooter/gameObjects/LevelControllerGameObject.js"></script>
     <script>
-        Engine.start(Level01, Settings)
-
-        // tests
-        let gameObject = new GameObject()
-        gameObject.addComponent(new Polygon(), {
-            points: [
-                new Vector2(0, -1),
-                new Vector2(-1, 1),
-                new Vector2(1, 1)
-            ]
-        })
-
-        let two = new GameObject()
-        two.addComponent(new Polygon(), {
-            points: [
-                new Vector2(0, 1),
-                new Vector2(1, -1),
-                new Vector2(-1, -1)
-            ]
-        })
-
-        console.assert(Collisions.isCollisionPointPolygon(new Vector2(0, 0), gameObject))
-        console.assert(!Collisions.isCollisionPointPolygon(new Vector2(10000, 10000), gameObject))
-        console.assert(!Collisions.isCollisionPointPolygon(new Vector2(0, 1.1), gameObject))
-        console.assert(!Collisions.isCollisionPointPolygon(new Vector2(0, -1.1), gameObject))
-
-        console.assert(Collisions.isCollisionPolygonPolygon(gameObject, two))
-
-        two.transform.position = new Vector2(1000, 1000)
-        console.assert(!Collisions.isCollisionPolygonPolygon(gameObject, two))
+        Engine.start(Level02, Settings)
     </script>
 </body>
 

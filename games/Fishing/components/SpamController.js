@@ -20,7 +20,7 @@ class SpamController extends Component {
         this.timeSinceText += Time.deltaTime
 
         let secondsRemaining = Math.ceil(10 - this.currentTime)
-        this.countdown.getComponent(Textlabel).text = secondsRemaining + " seconds"
+        this.countdown.getComponent(TextLabel).text = secondsRemaining + " seconds"
 
         if (this.timeSinceText > 0.3) {
             this.timeSinceText = 0
@@ -48,7 +48,7 @@ class SpamController extends Component {
             this.gameObject.fishObject.destroy()
             this.gameObject.hookController.fishingState = true
             let success = instantiate(new WinText(), new Vector2(Math.random() * 250 + 0, Math.random() * 250 + 0))
-            success.getComponent(Textlabel).text = success.phrase + " +$" + this.gameObject.fishObject.value
+            success.getComponent(TextLabel).text = success.phrase + " +$" + this.gameObject.fishObject.value
         } else if (this.currentTime > 10) {
             console.log("lost")
             this.gameObject.destroy()

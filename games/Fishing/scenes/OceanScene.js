@@ -9,6 +9,8 @@ class OceanScene extends Scene {
         this.instantiate(new MoneyGameObject(), new Vector2(500, -250))
         this.instantiate(new Instructions(), new Vector2(350, 80))
         this.instantiate(new Water(), new Vector2(-750, -150))
+        this.instantiate(new Wind(), new Vector2(-750, -150))
+        this.instantiate(new Waves(), new Vector2(-750, -150))
         this.instantiate(new SceneControllerGameobject(), new Vector2(0, 0))
     }
 }

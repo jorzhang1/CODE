@@ -68,7 +68,7 @@ class QuickTimeController extends Component {
             this.gameObject.hookController.fishingState = true
 
             let winText = instantiate(new WinText(), new Vector2(0, 0))
-            winText.getComponent(Textlabel).text =
+            winText.getComponent(TextLabel).text =
                 winText.phrase + " +$" + this.gameObject.fishObject.value
         } else {
             this.gameObject.fishObject.getComponent(FishController).caught = false
