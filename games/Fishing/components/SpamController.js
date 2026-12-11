@@ -61,7 +61,7 @@ class SpamController extends Component {
         }
 
         if (this.line) {
-            this.line.getComponent(Polygon).transform.position.y = -(this.clicks) - 300
+            this.line.transform.position.y = -(this.clicks) - 300
         }
     }
 }

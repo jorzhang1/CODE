@@ -32,22 +32,38 @@ class LootCatalog {
             color: "rgb(215, 46, 46)",
             weight:5
         },
-        /* {
-            id: "hook",
-            name:,
-            type:,
-            rarity:,
-            color:,
-            weight:5
+        {
+            id: "blue_character",
+            name: "Blue Character",
+            type: "characterSkin",
+            rarity: "common",
+            color: "rgb(76, 156, 255)",
+            weight: 30
         },
         {
-            id:,
-            name:,
-            type:,
-            rarity:,
-            color:,
-            weight:10
-        } */
+            id: "pink_character",
+            name: "Pink Character",
+            type: "characterSkin",
+            rarity: "uncommon",
+            color: "rgb(255, 120, 184)",
+            weight: 15
+        },
+        {
+            id: "gold_hook",
+            name: "Golden Hook",
+            type: "hookSkin",
+            rarity: "rare",
+            color: "rgb(255, 202, 64)",
+            weight: 5
+        },
+        {
+            id: "purple_hook",
+            name: "Purple Hook",
+            type: "hookSkin",
+            rarity: "uncommon",
+            color: "rgb(164, 92, 255)",
+            weight: 12
+        }
     ]
 
     static getRandomItem() {

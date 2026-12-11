@@ -5,8 +5,8 @@ class Water extends GameObject {
             fillStyle: "rgb(136, 217, 255)",
             points: [
                 new Vector2(0, 0),
-                new Vector2(0, 500),
-                new Vector2(1500, 500),
+                new Vector2(0, 700),
+                new Vector2(1500, 700),
                 new Vector2(1500, 0),
             ]
         })

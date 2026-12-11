@@ -10,6 +10,7 @@ class LootBoxController extends Component {
         this.reelSpeed = 5000
         this.fadeDistance = 450
         this.isFinished = false
+        this.duplicateReward = 5
 
         this.panel = instantiate(new Panel, new Vector2(500, 200))
         this.reel = instantiate(new LootReel(), new Vector2(400, 275))
@@ -65,8 +66,10 @@ class LootBoxController extends Component {
                     console.log("Unlocked " + this.winningItem.name)
 
                 } else {
-
-                    console.log(this.winningItem.name + " already unlocked")
+                    Globals.money += this.duplicateReward
+                    console.log(this.winningItem.name + " already unlocked. Gained $" + this.duplicateReward)
+                    this.text.getComponent(TextLabel).text =
+                        "Already unlocked! +$" + this.duplicateReward + " - Press esc to exit"
                 }
             }
         }

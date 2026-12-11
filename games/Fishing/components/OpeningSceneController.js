@@ -6,7 +6,6 @@ class OpeningSceneController extends Component {
     update() {
         if (!this.isTransitioning && Input.keysDownThisFrame.includes("Space")) {
             this.isTransitioning = true
-            this.gameObject.titleCard.destroy()
         }
 
         if (this.isTransitioning) {

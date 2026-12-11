@@ -6,34 +6,52 @@ class ShopController extends Component {
 
     refreshEquipped() {
         let shop = SceneManager.currentScene
+        let characterColor = "rgb(222, 217, 187)"
         let boatColor = "rgb(139, 89, 51)"
         let rodColor = "rgba(114, 205, 134, 0.9)"
+        let hookColor = "rgb(0, 0, 0)"
 
         for (const item of LootCatalog.items) {
+            if (item.id == Globals.equippedCharacterSkinId) {
+                characterColor = item.color
+            }
             if (item.id == Globals.equippedBoatSkinId) {
                 boatColor = item.color
             }
             if (item.id == Globals.equippedRodSkinId) {
                 rodColor = item.color
             }
-        }
-        shop.boat.getComponent(Polygon).fillStyle = boatColor
-        shop.rod.getComponent(Polygon).fillStyle = rodColor
-    }
-    
-    getAvailableBoats() {
-        let availableBoats = [null]
-        for (const item of LootCatalog.items) {
-            if (item.type == "boatSkin" && Globals.lootObtained.includes(item.id)) {
-                availableBoats.push(item.id)
+            if (item.id == Globals.equippedHookSkinId) {
+                hookColor = item.color
             }
         }
-        return availableBoats
+        shop.character.getComponent(Polygon).fillStyle = characterColor
+        shop.boat.getComponent(Polygon).fillStyle = boatColor
+        shop.rod.getComponent(Polygon).fillStyle = rodColor
+        shop.hook.getComponent(Polygon).fillStyle = hookColor
+    }
+    
+    getAvailableItems(type) {
+        let availableItems = [null]
+        for (const item of LootCatalog.items) {
+            if (item.type == type && Globals.lootObtained.includes(item.id)) {
+                availableItems.push(item.id)
+            }
+        }
+        return availableItems
+    }
+
+    cycleEquipment(type, equippedIdName) {
+        let availableItems = this.getAvailableItems(type)
+        let currentIndex = availableItems.indexOf(Globals[equippedIdName])
+        let nextIndex = (currentIndex + 1) % availableItems.length
+        Globals[equippedIdName] = availableItems[nextIndex]
+
+        console.log("Equipped " + type + ": " + Globals[equippedIdName])
+        this.refreshEquipped()
     }
 
     update() {
-        let availableBoats = this.getAvailableBoats()
-
         if (Globals.crateCount > 0) {
             if (Input.keysDownThisFrame.includes("KeyO") && this.opening == false) {
                 this.opening = true
@@ -53,46 +71,6 @@ class ShopController extends Component {
             } else {
 
             }
-        }
-
-        if (Input.keysDownThisFrame.includes("Digit1")) {
-            let availableBoats = this.getAvailableBoats()
-            let currentIndex = availableBoats.indexOf(Globals.equippedBoatSkinId)
-            let nextIndex = (currentIndex + 1) % availableBoats.length
-            Globals.equippedBoatSkinId = availableBoats[nextIndex]
-
-            console.log("Equipped boat: " + Globals.equippedBoatSkinId)
-            this.refreshEquipped()
-        }
-
-        if (Input.keysDownThisFrame.includes("Digit2")) {
-            let availableBoats = this.getAvailableBoats()
-            let currentIndex = availableBoats.indexOf(Globals.equippedBoatSkinId)
-            let nextIndex = (currentIndex + 1) % availableBoats.length
-            Globals.equippedBoatSkinId = availableBoats[nextIndex]
-
-            console.log("Equipped boat: " + Globals.equippedBoatSkinId)
-            this.refreshEquipped()
-        }
-
-        if (Input.keysDownThisFrame.includes("Digit3")) {
-            let availableBoats = this.getAvailableBoats()
-            let currentIndex = availableBoats.indexOf(Globals.equippedBoatSkinId)
-            let nextIndex = (currentIndex + 1) % availableBoats.length
-            Globals.equippedBoatSkinId = availableBoats[nextIndex]
-
-            console.log("Equipped boat: " + Globals.equippedBoatSkinId)
-            this.refreshEquipped()
-        }
-
-        if (Input.keysDownThisFrame.includes("Digit4")) {
-            let availableBoats = this.getAvailableBoats()
-            let currentIndex = availableBoats.indexOf(Globals.equippedBoatSkinId)
-            let nextIndex = (currentIndex + 1) % availableBoats.length
-            Globals.equippedBoatSkinId = availableBoats[nextIndex]
-
-            console.log("Equipped boat: " + Globals.equippedBoatSkinId)
-            this.refreshEquipped()
         }
     }
 }

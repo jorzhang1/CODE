@@ -13,6 +13,10 @@ class ShopScene extends Scene {
         let character = this.instantiate(new Person(), new Vector2(125, 125))
         this.character = character
         let box1 = this.instantiate(new AccessoryBox(), new Vector2(20, 20))
+        box1.addComponent(new ShopItemController(), {
+            type: "characterSkin",
+            equippedIdName: "equippedCharacterSkinId"
+        })
         character.transform.setParent(box1.transform)
         box1.transform.setParent(characterGroup.transform)
         let text1 = new GameObject("text1", [], "background")
@@ -25,6 +29,10 @@ class ShopScene extends Scene {
         let boat = this.instantiate(new Boat(), new Vector2(125, 125))
         this.boat = boat
         let box2 = this.instantiate(new AccessoryBox(), new Vector2(320, 20))
+        box2.addComponent(new ShopItemController(), {
+            type: "boatSkin",
+            equippedIdName: "equippedBoatSkinId"
+        })
         box2.transform.setParent(boatGroup.transform)
         boat.transform.setParent(box2.transform)
         let text2 = new GameObject("text2", [], "background")
@@ -36,6 +44,10 @@ class ShopScene extends Scene {
         let rodGroup = new GameObject("rodGroup", [], "background")
         rodGroup.transform.setParent(rightSide.transform)
         let box3 = this.instantiate(new AccessoryBox(), new Vector2(20, 320))
+        box3.addComponent(new ShopItemController(), {
+            type: "rodSkin",
+            equippedIdName: "equippedRodSkinId"
+        })
         let rod = this.instantiate(new FishingRod(), new Vector2(125, 125))
         this.rod = rod
         box3.transform.setParent(rodGroup.transform)
@@ -48,6 +60,10 @@ class ShopScene extends Scene {
         let hookGroup = new GameObject("hookGroup", [], "background")
         hookGroup.transform.setParent(rightSide.transform)
         let box4 = this.instantiate(new AccessoryBox(), new Vector2(320, 320))
+        box4.addComponent(new ShopItemController(), {
+            type: "hookSkin",
+            equippedIdName: "equippedHookSkinId"
+        })
         let hook = this.instantiate(new Hook(), new Vector2(125, 125))
         this.hook = hook
         box4.transform.setParent(hookGroup.transform)
@@ -110,6 +126,12 @@ class ShopScene extends Scene {
             text: "Press U - return to ocean",
             font: "28px Fredoka",
             offset: new Vector2(0, 80)
+        })
+
+        shopInstructions.addComponent(new TextLabel(), {
+            text: "Click an item to change its skin",
+            font: "22px Fredoka",
+            offset: new Vector2(0, 120)
         })
 
         this.instantiate(shopInstructions, new Vector2(350, 80))

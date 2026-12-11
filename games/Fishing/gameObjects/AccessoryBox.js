@@ -10,5 +10,6 @@ class AccessoryBox extends GameObject {
                 new Vector2(0, 250),
             ]
         })
+        this.addComponent(new Collider())
     }
 }

@@ -2,8 +2,16 @@ class Hook extends GameObject {
     constructor() {
         super("Hook", [], "player")
         this.addComponent(new HookController())
+        let hookColor = "rgb(0, 0, 0)"
+
+        for (const item of LootCatalog.items) {
+            if (item.id == Globals.equippedHookSkinId) {
+                hookColor = item.color
+            }
+        }
+
         this.addComponent(new Polygon(), {
-            fillStyle: "rgb(0, 0, 0)", 
+            fillStyle: hookColor,
             points: [
                 new Vector2(0, 0),
                 new Vector2(0, 5),
